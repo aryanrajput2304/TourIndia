@@ -1,0 +1,60 @@
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+
+import Database from "../db";
+export default function StateSection() {
+  const [states, setStates] = useState([]);
+
+  useEffect(() => {
+    setStates(Database.states);
+  }, []);
+
+  return (
+    <section className="py-24 bg-gray-900 text-black">
+      <div className="max-w-7xl mx-auto px-6">
+        {/* TITLE */}
+        <div className="text-center mb-14">
+          <h2 className="text-5xl text-white font-bold mb-4">Explore India</h2>
+
+          <p className="text-gray-500">
+            Discover amazing states and union territories
+          </p>
+        </div>
+
+        {/* GRID */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          {states.map((state) => (
+            <Link
+              key={state.id}
+              to={`/state/${encodeURIComponent(state.name)}`}
+              className="group"
+            >
+              <div className="relative rounded-3xl overflow-hidden shadow-xl h-[350px]">
+                {/* IMAGE */}
+                <img
+                  src={state.image}
+                  alt={state.name}
+                  className="w-full h-full object-cover group-hover:scale-110 transition duration-700"
+                />
+
+                {/* OVERLAY */}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent"></div>
+
+                {/* CONTENT */}
+                <div className="absolute bottom-0 left-0 p-6 text-white">
+                  <span className="text-cyan-400 text-sm">{state.type}</span>
+
+                  <h3 className="text-2xl font-bold mt-1">{state.name}</h3>
+
+                  <p className="text-sm text-gray-300 mt-2 leading-relaxed">
+                    {state.places.slice(0, 3).join(", ")}
+                  </p>
+                </div>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

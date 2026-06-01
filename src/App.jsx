@@ -1,0 +1,26 @@
+import { Routes, Route } from "react-router-dom";
+import Home from "./pages/home";
+import StateDetails from "./pages/states/statedetail";
+import Navbar from "./components/Navbar";
+import StatesPage from "./pages/states/state";
+import PlaceDetails from "./pages/Placedetails/placedetails";
+import About from "./components/About";
+import Footer from "./components/Footer";
+
+export default function App() {
+  return (
+    <>
+      {" "}
+      <Navbar />
+      <Routes>
+        <Route path="/" element={<Home />} />
+
+        <Route path="/state/:name" element={<StateDetails />} />
+        <Route path="/states" element={<StatesPage />} />
+        <Route path="/place/:name" element={<PlaceDetails />} />
+        <Route path="/about" element={<About />} />
+      </Routes>
+      <Footer />
+    </>
+  );
+}

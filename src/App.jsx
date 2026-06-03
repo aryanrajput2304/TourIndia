@@ -6,6 +6,8 @@ import StatesPage from "./pages/states/state";
 import PlaceDetails from "./pages/Placedetails/placedetails";
 import About from "./components/About";
 import Footer from "./components/Footer";
+import Categories from "./categories/categories";
+import CategoryDetails from "./categories/categoriesdetail";
 
 export default function App() {
   return (
@@ -19,6 +21,8 @@ export default function App() {
         <Route path="/states" element={<StatesPage />} />
         <Route path="/place/:name" element={<PlaceDetails />} />
         <Route path="/about" element={<About />} />
+        <Route path="/categories" element={<Categories />} />
+        <Route path="/category/:category" element={<CategoryDetails />} />
       </Routes>
       <Footer />
     </>

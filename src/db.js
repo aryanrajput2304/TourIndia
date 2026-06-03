@@ -13,7 +13,7 @@ const Database = {
       name: "Goa",
       type: "State",
       places: ["Baga Beach", "Calangute", "Fort Aguada"],
-      image: "https://cdn.guidetour.in/wp-content/uploads/2017/01/goa-1.jpg",
+      image: "https://cdn.wallpapersafari.com/25/43/shVYSl.jpg",
     },
     {
       id: 3,
@@ -28,7 +28,7 @@ const Database = {
       type: "State",
       places: ["Munnar", "Alleppey", "Kochi"],
       image:
-        "https://www.tyndistravel.com/uploads/blog/image/top-15-most-visited-kerala-tourist-places-kerala-tourism.jpg",
+        "https://t4.ftcdn.net/jpg/01/64/62/13/360_F_164621341_vA1ZtJNeXpctAy7ASvEMtl5R6RG1pzOa.jpg",
     },
     {
       id: 5,
@@ -1680,7 +1680,7 @@ const Database = {
           rating: 4.7,
           location: "Panaji",
           image:
-            "https://lh3.googleusercontent.com/gps-cs-s/APNQkAGfRBEQbwpQ7G0vb7ut8w7tzQD-15CL5AOJt4o-Mh02fY0iE6cWhPCMQciE879atrXtuQqCMccVKZgIRLe6axqHC_yaWqenNTbVt9sWaYr0CCtUKJq_lXJYt3B1jPn6UZuD5RQ=s1360-w1360-h1020-rw",
+            "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS4MO7DJo3aYPtcApr7kWTLkfSgq5tLQiJZPQ&s",
           description:
             "Casino Cruise in Goa offers luxury gaming experience on floating casinos.",
 
@@ -2169,7 +2169,8 @@ const Database = {
           category: "Wildlife",
           rating: 4.8,
           location: "Mysore",
-          image: "https://images.unsplash.com/photo-1510798831971-661eb04b3739",
+          image:
+            "https://kabinitoursandtravels.com/wp-content/uploads/2025/08/kabinitoursandtravels-gallery-17-royal-bengal-tiger-great-tiger-male-forest-1024x653.webp",
         },
         {
           id: 712,
@@ -2185,7 +2186,8 @@ const Database = {
           category: "Spiritual",
           rating: 4.8,
           location: "Hassan",
-          image: "https://images.unsplash.com/photo-1494526585095-c41746248156",
+          image:
+            "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/16/39/a2/3b/southern-entrance-chennakeshav.jpg?w=900&h=500&s=1",
         },
         {
           id: 714,

@@ -16,9 +16,9 @@ export default function StatesPage() {
   );
 
   return (
-    <div className="min-h-screen bg-gray-800 text-white py-16 md:py-20 px-4 md:px-6 overflow-hidden">
+    <div className="min-h-screen bg-gray-950 text-white py-16 md:py-20 px-4 md:px-6 overflow-hidden">
       {/* TOP SECTION */}
-      <div className="max-w-7xl mx-auto text-center mb-16 md:mb-20">
+      <div className="mx-auto text-center mb-16 md:mb-20">
         <p className="uppercase tracking-[4px] md:tracking-[6px] text-cyan-400 mb-4 text-xs md:text-sm">
           Incredible India
         </p>
@@ -33,7 +33,7 @@ export default function StatesPage() {
         </p>
 
         {/* SEARCH BAR */}
-        <div className="max-w-2xl mx-auto relative">
+        <div className="mx-auto relative">
           <input
             type="text"
             placeholder="Search states..."
@@ -47,7 +47,7 @@ export default function StatesPage() {
       </div>
 
       {/* STATES LIST */}
-      <div className="max-w-7xl mx-auto space-y-10 md:space-y-14">
+      <div className=" mx-auto space-y-10 md:space-y-14">
         {filteredStates.length > 0 ? (
           filteredStates.map((state, index) => (
             <Link
@@ -57,14 +57,15 @@ export default function StatesPage() {
             >
               <div
                 className={`
-                  group relative overflow-hidden rounded-[30px]
-                  bg-white/5 border border-white/10
-                  hover:border-cyan-400/40
-                  transition duration-500
-                  hover:-translate-y-2
-                  flex flex-col lg:flex
-                  ${index % 2 === 0 ? "lg:flex-row" : "lg:flex-row-reverse"}
-                `}
+                group relative overflow-hidden rounded-[30px]
+                bg-white/5 border border-white/10
+                hover:border-cyan-400/40
+                transition duration-500
+                hover:-translate-y-2
+                flex flex-col lg:flex
+                h-auto lg:h-[500px]
+                ${index % 2 === 0 ? "lg:flex-row" : "lg:flex-row-reverse"}
+              `}
               >
                 {/* IMAGE */}
                 <div className="w-full lg:w-1/2 h-[280px] sm:h-[350px] lg:h-auto overflow-hidden">
@@ -76,7 +77,7 @@ export default function StatesPage() {
                 </div>
 
                 {/* CONTENT */}
-                <div className="w-full lg:w-1/2 p-6 sm:p-8 md:p-10 flex flex-col justify-center bg-gradient-to-br from-cyan-500/10 to-white/5 backdrop-blur-xl">
+                <div className="w-full lg:w-1/2 p-6 sm:p-8 md:p-10 flex flex-col justify-center bg-transparent">
                   <span className="text-cyan-400 uppercase tracking-[4px] text-xs sm:text-sm">
                     {state.type}
                   </span>

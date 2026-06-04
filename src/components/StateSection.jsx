@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-
 import Database from "../db";
+
 export default function StateSection() {
   const [states, setStates] = useState([]);
 
@@ -10,13 +10,15 @@ export default function StateSection() {
   }, []);
 
   return (
-    <section className="py-24 bg-gray-900 text-black">
-      <div className="max-w-7xl mx-auto px-6">
+    <section className="py-24 bg-white">
+      <div className=" mx-auto px-6">
         {/* TITLE */}
         <div className="text-center mb-14">
-          <h2 className="text-5xl text-white font-bold mb-4">Explore India</h2>
+          <h2 className="text-5xl font-bold text-gray-900 mb-4">
+            Explore India
+          </h2>
 
-          <p className="text-gray-500">
+          <p className="text-gray-600 text-lg">
             Discover amazing states and union territories
           </p>
         </div>
@@ -29,20 +31,22 @@ export default function StateSection() {
               to={`/state/${encodeURIComponent(state.name)}`}
               className="group"
             >
-              <div className="relative rounded-3xl overflow-hidden shadow-xl h-[350px]">
+              <div className="relative h-[450px] overflow-hidden rounded-3xl shadow-xl bg-white">
                 {/* IMAGE */}
                 <img
                   src={state.image}
                   alt={state.name}
-                  className="w-full h-full object-cover group-hover:scale-110 transition duration-700"
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                 />
 
                 {/* OVERLAY */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent"></div>
+                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent"></div>
 
                 {/* CONTENT */}
                 <div className="absolute bottom-0 left-0 p-6 text-white">
-                  <span className="text-cyan-400 text-sm">{state.type}</span>
+                  <span className="text-cyan-400 text-sm font-medium">
+                    {state.type}
+                  </span>
 
                   <h3 className="text-2xl font-bold mt-1">{state.name}</h3>
 

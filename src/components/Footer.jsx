@@ -10,7 +10,7 @@ import {
 
 export default function Footer() {
   return (
-    <footer className="bg-gray-950 to-black text-white pt-16 pb-8">
+    <footer className="bg-gray-900 to-black text-white pt-16 pb-8">
       <div className="max-w-7xl mx-auto px-6">
         {/* TOP SECTION */}
         <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-10">

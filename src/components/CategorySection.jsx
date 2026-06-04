@@ -6,7 +6,6 @@ import {
   FaChevronLeft,
   FaChevronRight,
 } from "react-icons/fa";
-
 import { useEffect, useState } from "react";
 
 export default function CategorySection() {
@@ -39,144 +38,109 @@ export default function CategorySection() {
     },
   ];
 
-  // DUPLICATE FIRST SLIDE
-  const slides = [...categories, categories[0]];
+  // Duplicate data for smooth infinite sliding
+  const slides = [...categories, ...categories];
 
   const [current, setCurrent] = useState(0);
-  const [transition, setTransition] = useState(true);
+  const [cardsToShow, setCardsToShow] = useState(3);
 
-  // AUTO SLIDE
+  // Responsive cards count
+  useEffect(() => {
+    const updateCards = () => {
+      if (window.innerWidth < 640) {
+        setCardsToShow(1);
+      } else if (window.innerWidth < 1024) {
+        setCardsToShow(2);
+      } else {
+        setCardsToShow(3);
+      }
+    };
+
+    updateCards();
+    window.addEventListener("resize", updateCards);
+
+    return () => window.removeEventListener("resize", updateCards);
+  }, []);
+
+  // Auto slide
   useEffect(() => {
     const interval = setInterval(() => {
       nextSlide();
     }, 3000);
 
     return () => clearInterval(interval);
-  }, [current]);
+  }, []);
 
-  // NEXT
   const nextSlide = () => {
-    setCurrent((prev) => prev + 1);
+    setCurrent((prev) => (prev >= categories.length ? 0 : prev + 1));
   };
 
-  // PREVIOUS
   const prevSlide = () => {
-    if (current === 0) {
-      setTransition(false);
-      setCurrent(categories.length);
-
-      setTimeout(() => {
-        setTransition(true);
-        setCurrent(categories.length - 1);
-      }, 50);
-    } else {
-      setCurrent((prev) => prev - 1);
-    }
+    setCurrent((prev) => (prev === 0 ? categories.length - 1 : prev - 1));
   };
-
-  // INFINITE LOOP FIX
-  useEffect(() => {
-    if (current === categories.length) {
-      setTimeout(() => {
-        setTransition(false);
-        setCurrent(0);
-
-        setTimeout(() => {
-          setTransition(true);
-        }, 50);
-      }, 700);
-    }
-  }, [current]);
 
   return (
-    <section className="py-24 bg-white text-black overflow-hidden">
-      <div className="max-w-7xl mx-auto px-6">
-        {/* HEADER */}
-        <div className="text-center mb-16">
-          <p className="text-cyan-400 uppercase tracking-[4px] text-sm mb-3">
+    <section className="py-16 md:py-24 bg-white text-black overflow-hidden">
+      <div className="mx-auto px-4 md:px-6">
+        {/* Header */}
+        <div className="text-center mb-10 md:mb-14">
+          <p className="text-cyan-500 uppercase tracking-[4px] text-xs md:text-sm mb-3">
             Incredible India
           </p>
 
-          <h2 className="text-4xl md:text-5xl font-bold">Explore Categories</h2>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold">
+            Explore Categories
+          </h2>
 
-          <p className="text-gray-400 mt-4 max-w-2xl mx-auto">
+          <p className="text-gray-500 mt-4 max-w-2xl mx-auto text-sm md:text-base">
             Discover adventure, wildlife, spiritual and heritage destinations
             across India.
           </p>
         </div>
 
-        {/* SLIDER */}
-        <div className="relative overflow-hidden rounded-3xl">
-          {/* SLIDES */}
-          <div
-            className={`flex ${
-              transition ? "transition-transform duration-700" : ""
-            }`}
-            style={{
-              transform: `translateX(-${current * 100}%)`,
-            }}
-          >
-            {slides.map((cat, index) => (
-              <div key={index} className="min-w-full relative h-[550px]">
-                {/* IMAGE */}
-                <img
-                  src={cat.image}
-                  alt={cat.name}
-                  className="w-full h-full object-cover"
-                />
+        {/* Slider */}
+        <div className="relative">
+          <div className="overflow-hidden">
+            <div
+              className="flex transition-transform duration-700 ease-in-out"
+              style={{
+                transform: `translateX(-${current * (100 / cardsToShow)}%)`,
+              }}
+            >
+              {slides.map((cat, index) => (
+                <div
+                  key={index}
+                  className="min-w-full sm:min-w-[50%] lg:min-w-[33.333%] px-2 md:px-3"
+                >
+                  <div className="relative h-[320px] sm:h-[400px] lg:h-[450px] rounded-3xl overflow-hidden shadow-lg group">
+                    {/* Image */}
+                    <img
+                      src={cat.image}
+                      alt={cat.name}
+                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                    />
 
-                {/* OVERLAY */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent"></div>
+                    {/* Overlay */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent"></div>
 
-                {/* CONTENT */}
-                <div className="absolute bottom-0 left-0 p-8 md:p-12 max-w-xl">
-                  <div className="text-cyan-400 text-6xl mb-5">{cat.icon}</div>
+                    {/* Content */}
+                    <div className="absolute bottom-0 left-0 p-4 md:p-6">
+                      <div className="text-cyan-400 text-3xl md:text-4xl mb-3">
+                        {cat.icon}
+                      </div>
 
-                  <h3 className="text-4xl md:text-5xl font-bold text-white mb-4">
-                    {cat.name}
-                  </h3>
+                      <h3 className="text-2xl md:text-3xl font-bold text-white mb-2">
+                        {cat.name}
+                      </h3>
 
-                  <p className="text-gray-300 text-lg leading-relaxed mb-6">
-                    {cat.desc}
-                  </p>
-
-                  <button className="bg-cyan-500 hover:bg-cyan-600 transition px-8 py-4 rounded-2xl text-white font-semibold">
-                    Explore Now
-                  </button>
+                      <p className="text-gray-300 text-sm md:text-base">
+                        {cat.desc}
+                      </p>
+                    </div>
+                  </div>
                 </div>
-              </div>
-            ))}
-          </div>
-
-          {/* LEFT BUTTON */}
-          <button
-            onClick={prevSlide}
-            className="absolute top-1/2 left-5 -translate-y-1/2 bg-black/50 hover:bg-cyan-500 transition w-14 h-14 rounded-full flex items-center justify-center text-white text-xl backdrop-blur-lg"
-          >
-            <FaChevronLeft />
-          </button>
-
-          {/* RIGHT BUTTON */}
-          <button
-            onClick={nextSlide}
-            className="absolute top-1/2 right-5 -translate-y-1/2 bg-black/50 hover:bg-cyan-500 transition w-14 h-14 rounded-full flex items-center justify-center text-white text-xl backdrop-blur-lg"
-          >
-            <FaChevronRight />
-          </button>
-
-          {/* DOTS */}
-          <div className="flex justify-center gap-3 mt-8">
-            {categories.map((_, index) => (
-              <button
-                key={index}
-                onClick={() => setCurrent(index)}
-                className={`w-4 h-4 rounded-full transition ${
-                  current % categories.length === index
-                    ? "bg-cyan-500 scale-125"
-                    : "bg-gray-300"
-                }`}
-              ></button>
-            ))}
+              ))}
+            </div>
           </div>
         </div>
       </div>

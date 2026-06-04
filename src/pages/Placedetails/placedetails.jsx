@@ -39,7 +39,7 @@ export default function PlaceDetails() {
   }
 
   return (
-    <div className="bg-gray-800 text-white min-h-screen overflow-hidden">
+    <div className="bg-gray-950  text-white min-h-screen overflow-hidden">
       <section className="relative min-h-screen flex items-center px-6 overflow-hidden">
         <div className="absolute inset-0">
           <img
@@ -126,7 +126,7 @@ export default function PlaceDetails() {
 
       <div className="h-28 bg-gradient-to-b from-[#020817] to-transparent" />
 
-      <section className="max-w-7xl mx-auto px-6 py-24">
+      <section className="mx-auto ml-4 mr-4">
         <div className="text-center mb-16">
           <p className="text-cyan-400 tracking-[6px] uppercase text-sm">
             Experience
@@ -157,7 +157,7 @@ export default function PlaceDetails() {
         </div>
       </section>
 
-      <section className="max-w-7xl mx-auto px-6 pb-32">
+      <section className=" mx-auto mt-20 ml-4 mr-4 mb-12">
         <div className="bg-gradient-to-r from-cyan-500/10 to-blue-500/10 border border-white/10 rounded-[40px] p-10 md:p-16 backdrop-blur-2xl">
           <div className="grid lg:grid-cols-2 gap-14 items-center">
             <div>

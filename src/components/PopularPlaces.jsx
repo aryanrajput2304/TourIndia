@@ -14,7 +14,7 @@ export default function PopularPlaces() {
       rating: 4.8,
       tag: "Beach",
       image:
-        "https://www.godigit.com/content/dam/godigit/directportal/en/contenthm/tourist-places-in-goa.jpg",
+        "https://t3.ftcdn.net/jpg/00/77/00/26/360_F_77002615_Gl1Hk6qZpi2xCAlX8EUTRLBqC4ei6QfC.jpg",
     },
     {
       name: "Manali",
@@ -35,8 +35,8 @@ export default function PopularPlaces() {
   ];
 
   return (
-    <section className="py-24 bg-gray-600 text-black">
-      <div className="max-w-7xl mx-auto px-6">
+    <section className="py-24 bg-gray-950 text-black">
+      <div className="mx-auto px-6 ">
         {/* HEADER */}
         <div className="text-center mb-14">
           <h2 className="text-5xl text-white font-bold">
@@ -55,10 +55,10 @@ export default function PopularPlaces() {
               className="group relative rounded-3xl overflow-hidden shadow-xl hover:shadow-cyan-500/20 transition duration-500 transform hover:-translate-y-2"
             >
               {/* IMAGE */}
-              <div className="relative h-72 overflow-hidden">
+              <div className="relative rounded-3xl h-96 overflow-hidden">
                 <img
                   src={place.image}
-                  className="w-full h-full object-cover group-hover:scale-110 transition duration-700"
+                  className="w-full h-full object-cover "
                 />
 
                 {/* DARK OVERLAY */}
@@ -76,8 +76,8 @@ export default function PopularPlaces() {
               </div>
 
               {/* CONTENT */}
-              <div className="p-5 bg-white">
-                <h3 className="text-xl font-bold">{place.name}</h3>
+              <div className="p-5 bg-white/10 backdrop-blur-md">
+                <h3 className="text-xl text-white font-bold">{place.name}</h3>
 
                 <p className="text-gray-400 text-sm mt-1">📍 {place.state}</p>
 

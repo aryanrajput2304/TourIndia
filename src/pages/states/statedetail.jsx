@@ -42,7 +42,7 @@ export default function StateDetails() {
   }
 
   return (
-    <div className="bg-gray-800 text-white min-h-screen overflow-hidden">
+    <div className="bg-gray-950 text-white min-h-screen overflow-hidden">
       {/* HERO SECTION */}
       <div className="relative h-screen overflow-hidden">
         {/* VIDEO */}
@@ -77,7 +77,7 @@ export default function StateDetails() {
       </div>
 
       {/* PLACES */}
-      <div className="max-w-7xl mx-auto px-6 py-24">
+      <div className=" mx-auto px-6 py-24">
         <div className="text-center mb-16">
           <p className="text-cyan-400 uppercase tracking-[5px] mb-3">
             Top Destinations
@@ -97,9 +97,9 @@ export default function StateDetails() {
               key={place.id}
               to={`/place/${encodeURIComponent(place.name)}`}
             >
-              <div className="group rounded-3xl overflow-hidden bg-white/5 border border-white/10 hover:border-cyan-400/40 transition duration-500 hover:-translate-y-2 flex flex-col h-full">
+              <div className="mx-auto group rounded-3xl overflow-hidden bg-white/5 border border-white/10 hover:border-cyan-400/40 transition duration-500 hover:-translate-y-2 flex flex-col h-full">
                 {/* IMAGE */}
-                <div className="h-72 overflow-hidden">
+                <div className="h-96 overflow-hidden">
                   <img
                     src={place.image}
                     alt={place.name}

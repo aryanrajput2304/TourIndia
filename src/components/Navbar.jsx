@@ -16,30 +16,41 @@ export default function Navbar() {
 
         {/* Desktop Menu */}
         <div className="hidden md:flex items-center gap-8 text-white font-medium">
-          <Link to="/" className="hover:text-cyan-400 transition">
+          <Link
+            to="/"
+            className="hover:text-cyan-400 transition hover:border-b-2 border-cyan-400"
+          >
             Home
           </Link>
 
-          <Link to="/states" className="hover:text-cyan-400 transition">
+          <Link
+            to="/states"
+            className="hover:text-cyan-400 transition hover:border-b-2 border-cyan-400"
+          >
             States
           </Link>
 
-          <Link to="/categories" className="hover:text-cyan-400 transition">
+          <Link
+            to="/categories"
+            className="hover:text-cyan-400 transition hover:border-b-2 border-cyan-400"
+          >
             Categories
           </Link>
 
-          <Link to="/about" className="hover:text-cyan-400 transition">
+          <Link
+            to="/about"
+            className="hover:text-cyan-400 transition hover:border-b-2 border-cyan-400"
+          >
             About
           </Link>
         </div>
 
         {/* Right Side */}
         <div className="flex items-center gap-4">
-          <button className="text-white text-xl hover:text-cyan-400 transition">
-            <FaSearch />
-          </button>
-
-          <button className="hidden md:block bg-cyan-500 hover:bg-cyan-600 text-white px-5 py-2 rounded-full transition">
+          <button
+            onClick={() => navigate("/states")}
+            className="hidden md:block bg-cyan-500 hover:bg-cyan-600 text-white px-5 py-2 rounded-full transition"
+          >
             Explore Now
           </button>
 

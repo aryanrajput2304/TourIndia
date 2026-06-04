@@ -51,8 +51,8 @@ export default function Categories() {
   ];
 
   return (
-    <div className="min-h-screen bg-gray-800 text-white py-24 px-6">
-      <div className="max-w-7xl mx-auto">
+    <div className="min-h-screen bg-gray-950 text-white py-24 px-6">
+      <div className="mx-auto">
         <div className="text-center mb-16">
           <p className="text-cyan-400 uppercase tracking-[6px] mb-4">
             Explore India
@@ -74,7 +74,7 @@ export default function Categories() {
               to={`/category/${encodeURIComponent(category.name)}`}
             >
               <div className="group overflow-hidden rounded-3xl bg-white/5 border border-white/10 hover:border-cyan-400/40 transition duration-500 hover:-translate-y-2">
-                <div className="h-60 overflow-hidden">
+                <div className="h-96 overflow-hidden">
                   <img
                     src={category.image}
                     alt={category.name}
